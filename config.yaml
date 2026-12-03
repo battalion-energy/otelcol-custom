@@ -112,15 +112,15 @@ processors:
     error_mode: ignore
     log_statements:
       - statements:
-        - set(log.attributes["unit"], log.body["_SYSTEMD_UNIT"])
-        - set(log.attributes["message"], log.body["MESSAGE"])
+        - set(log.attributes["unit"], log.body["_SYSTEMD_UNIT"]) where log.body["_SYSTEMD_UNIT"] != nil
+        - set(log.attributes["message"], log.body["MESSAGE"]) where log.body["MESSAGE"] != nil
 
-        - set(log.attributes["source_hostname"],   log.body["SOURCE_HOSTNAME"])
-        - set(log.attributes["source_ip"],         log.body["SOURCE_IP"])
-        - set(log.attributes["source_tag"],        log.body["SOURCE_TAG"])
-        - set(log.attributes["source_class"],      log.body["SOURCE_CLASS"])
-        - set(log.attributes["ingest_node"],       log.body["INGEST_NODE"])
-        - set(log.attributes["syslog_identifier"], log.body["SYSLOG_IDENTIFIER"])
+        - set(log.attributes["source_hostname"], log.body["SOURCE_HOSTNAME"]) where log.body["SOURCE_HOSTNAME"] != nil
+        - set(log.attributes["source_ip"], log.body["SOURCE_IP"]) where log.body["SOURCE_IP"] != nil
+        - set(log.attributes["source_tag"], log.body["SOURCE_TAG"]) where log.body["SOURCE_TAG"] != nil
+        - set(log.attributes["source_class"], log.body["SOURCE_CLASS"]) where log.body["SOURCE_CLASS"] != nil
+        - set(log.attributes["ingest_node"], log.body["INGEST_NODE"]) where log.body["INGEST_NODE"] != nil
+        - set(log.attributes["syslog_identifier"], log.body["SYSLOG_IDENTIFIER"]) where log.body["SYSLOG_IDENTIFIER"] != nil
 
         - keep_keys(log.attributes, ["unit", "message", "site_name",
                                      "source_hostname", "source_ip", "source_tag",
@@ -133,10 +133,10 @@ processors:
       - statements:
         - merge_maps(log.cache, ParseJSON(log.body["MESSAGE"]), "insert")
         
-        - set(log.attributes["unit"], log.body["_SYSTEMD_UNIT"])
-        - set(log.attributes["message"], log.cache["fields"]["message"])
-        - set(log.attributes["level"], log.cache["level"])
-        - set(log.attributes["spans"], log.cache["spans"])
+        - set(log.attributes["unit"], log.body["_SYSTEMD_UNIT"]) where log.body["_SYSTEMD_UNIT"] != nil
+        - set(log.attributes["message"], log.cache["fields"]["message"]) where log.cache["fields"]["message"] != nil
+        - set(log.attributes["level"], log.cache["level"]) where log.cache["level"] != nil
+        - set(log.attributes["spans"], log.cache["spans"]) where log.cache["spans"] != nil
 
         - set(log.severity_number, 1) where log.cache["level"] == "TRACE"
         - set(log.severity_number, 5) where log.cache["level"] == "DEBUG"

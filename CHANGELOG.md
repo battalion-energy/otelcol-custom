@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Updated the OpenTelemetry Collector builder and components to v0.166.0, confmap providers to v1.72.0, and the Go toolchain to 1.26.11.
+
+### Fixed
+- CI now uses the same pinned builder as local builds. Build targets generate source before compiling the Collector once for the target architecture.
+- Kept absent journal and batt-edge fields out of log attributes after the Collector changed how `set` handles missing values.
+
+### Security
+- The Collector update includes fixes for zstd decompression memory exhaustion ([GHSA-vf52-ppm4-c35w](https://github.com/open-telemetry/opentelemetry-collector/security/advisories/GHSA-vf52-ppm4-c35w)) and metadata collisions in partitioned batching ([GHSA-cx3c-rmcx-ff35](https://github.com/open-telemetry/opentelemetry-collector/security/advisories/GHSA-cx3c-rmcx-ff35)).
+
+## [v1.5.0] - 2026-10-06
+
 ### Added
 - Added the `awss3` exporter to `builder-config.yaml` for a one-off S3 log export whose collector config is version controlled in a separate repo. Compiled in but not on any pipeline here, so behavior is unchanged
 
