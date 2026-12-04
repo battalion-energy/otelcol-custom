@@ -75,7 +75,7 @@ if [ "$1" = "configure" ]; then
         chown root:root "$config_dir"
         chmod go-w "$config_dir"
 
-        if [ ! -L "$env_file" ] && [ -f "$env_file" ] && [ "$(stat -c '%h' "$env_file")" = 1 ]; then
+        if [ ! -L "$env_file" ] && [ -f "$env_file" ]; then
             chown root:root "$env_file"
             chmod 0600 "$env_file"
         else
