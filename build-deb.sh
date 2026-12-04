@@ -105,7 +105,7 @@ chmod +x ${PKG_DIR}/DEBIAN/prerm
 
 # Build the package with gzip compression for compatibility with older systems
 echo "Building Debian package"
-dpkg-deb --build -Zgzip ${PKG_DIR}
+dpkg-deb --root-owner-group --build -Zgzip "${PKG_DIR}"
 
 # Create checksum
 echo "Creating checksum"
