@@ -34,7 +34,7 @@ chmod +x ${PKG_DIR}/usr/bin/otelcol-custom
 # Copy service files
 echo "Copying service files"
 cp otelcol-custom.service ${PKG_DIR}/etc/systemd/system/
-cp otelcol-custom.conf ${PKG_DIR}/etc/otelcol-custom/
+install -m 0600 otelcol-custom.conf "${PKG_DIR}/etc/otelcol-custom/otelcol-custom.conf"
 cp otelcol-exec-start-pre.sh ${PKG_DIR}/usr/bin/
 chmod +x ${PKG_DIR}/usr/bin/otelcol-exec-start-pre.sh
 
@@ -67,6 +67,24 @@ cat > ${PKG_DIR}/DEBIAN/postinst << 'EOF'
 set -e
 
 if [ "$1" = "configure" ]; then
+    config_dir=/etc/otelcol-custom
+    env_file="$config_dir/otelcol-custom.conf"
+
+    # Lock down the directory before changing a preserved environment file.
+    if [ ! -L "$config_dir" ] && [ -d "$config_dir" ]; then
+        chown root:root "$config_dir"
+        chmod go-w "$config_dir"
+
+        if [ ! -L "$env_file" ] && [ -f "$env_file" ] && [ "$(stat -c '%h' "$env_file")" = 1 ]; then
+            chown root:root "$env_file"
+            chmod 0600 "$env_file"
+        else
+            echo "Check that $env_file is owned by root and readable only by root." >&2
+        fi
+    else
+        echo "Check ownership and permissions for $config_dir and $env_file." >&2
+    fi
+
     # Reload systemd daemon
     systemctl daemon-reload
     
