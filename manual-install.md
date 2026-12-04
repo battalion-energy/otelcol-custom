@@ -162,7 +162,7 @@ sudo install -o root -g root -m 0755 otelcol-exec-start-pre.sh /usr/bin/otelcol-
 
 ```bash
 sudo install -o root -g root -m 0644 config.yaml /etc/otelcol-custom/config.yaml
-sudo install -o root -g root -m 0644 otelcol-custom.conf /etc/otelcol-custom/otelcol-custom.conf
+sudo install -o root -g root -m 0600 otelcol-custom.conf /etc/otelcol-custom/otelcol-custom.conf
 sudo install -o root -g root -m 0644 otelcol-custom.service /etc/systemd/system/otelcol-custom.service
 ```
 
@@ -316,7 +316,7 @@ sudo journalctl -u otelcol-custom.service | grep -i "error\|failed\|connection"
    ls -l /etc/otelcol-custom/ /etc/systemd/system/otelcol-custom.service
    ```
 
-   Ensure root:root, `0755` for binaries, `0644` for configs/units.
+   Ensure root:root ownership, `0755` for binaries, `0600` for `otelcol-custom.conf`, and `0644` for `config.yaml` and the unit.
 
 ### Service starts, then crashes
 

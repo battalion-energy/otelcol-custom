@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Debian package files are now owned by `root:root` instead of the CI build account (UID 1001), and `otelcol-custom.conf` is installed `0600`. Upgrading also corrects ownership of `/etc/otelcol-custom` and the existing env file ([#27](https://github.com/battalion-energy/otelcol-custom/issues/27))
+
+### Upgrade notes
+- On hosts that have an account with UID 1001, treat files installed by earlier packages as possibly modified; upgrading fixes ownership but not content.
+- The upgrade does not restart the service. Run `sudo systemctl restart otelcol-custom` to pick up the new binary.
+
+## [v1.5.0] - 2026-10-06
+
 ### Added
 - Added the `awss3` exporter to `builder-config.yaml` for a one-off S3 log export whose collector config is version controlled in a separate repo. Compiled in but not on any pipeline here, so behavior is unchanged
 
