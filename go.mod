@@ -1,5 +1,5 @@
 module github.com/battalion/otelcol
 
-go 1.25.0
+go 1.26.9
 
-toolchain go1.25.7
+toolchain go1.26.11

@@ -18,8 +18,8 @@ This document provides comprehensive guidance for working with Go in the otelcol
 ## Prerequisites
 
 This project requires:
-- **Go version**: 1.25.0 or higher (as specified in [go.mod](go.mod))
-- **Toolchain**: go1.25.7
+- **Go version**: 1.26.9 or higher (as specified in [go.mod](go.mod))
+- **Toolchain**: go1.26.11
 - **Operating System**: Linux (primary), macOS, or Windows
 
 ## Installing Go
@@ -29,7 +29,7 @@ This project requires:
 1. **Download Go** from the [official Go downloads page](https://go.dev/dl/)
    ```bash
    # Download the latest version (replace with current version)
-   wget https://go.dev/dl/go1.25.7.linux-amd64.tar.gz
+   wget https://go.dev/dl/go1.26.11.linux-amd64.tar.gz
    ```
 
 2. **Remove any existing Go installation**
@@ -39,7 +39,7 @@ This project requires:
 
 3. **Extract the archive to /usr/local**
    ```bash
-   sudo tar -C /usr/local -xzf go1.25.7.linux-amd64.tar.gz
+   sudo tar -C /usr/local -xzf go1.26.11.linux-amd64.tar.gz
    ```
 
 4. **Add Go to your PATH** *_Should only be needed once_*
@@ -59,7 +59,7 @@ This project requires:
 6. **Verify the installation**
    ```bash
    go version
-   # Should output: go version go1.25.7 linux/amd64
+   # Should output: go version go1.26.11 linux/amd64
    ```
 
 ## Updating Go
@@ -80,10 +80,10 @@ This project requires:
 3. **Download and install the new version**
    ```bash
    # Download the latest version
-   wget https://go.dev/dl/go1.25.7.linux-amd64.tar.gz
+   wget https://go.dev/dl/go1.26.11.linux-amd64.tar.gz
 
    # Extract to /usr/local
-   sudo tar -C /usr/local -xzf go1.25.7.linux-amd64.tar.gz
+   sudo tar -C /usr/local -xzf go1.26.11.linux-amd64.tar.gz
    ```
 
 4. **Verify the update**
@@ -94,8 +94,8 @@ This project requires:
 ### Method 2: Using Go's Built-in Update (Go 1.20+)
 
 ```bash
-go install golang.org/dl/go1.25.7@latest
-go1.25.7 download
+go install golang.org/dl/go1.26.11@latest
+go1.26.11 download
 ```
 
 ## Project Setup
@@ -136,7 +136,7 @@ This will:
 
 1. **Generate collector code**
    ```bash
-   go run go.opentelemetry.io/collector/cmd/builder@latest --config builder-config.yaml
+   make generate GENERATE_FLAGS=--skip-compilation
    ```
 
 2. **Build the binary**
@@ -202,18 +202,13 @@ After modifying [builder-config.yaml](builder-config.yaml):
 make generate
 ```
 
-Or:
-```bash
-go run go.opentelemetry.io/collector/cmd/builder@latest --config builder-config.yaml
-```
-
 ### 2. Adding New Components
 
 Edit [builder-config.yaml](builder-config.yaml) to add receivers, processors, exporters, or connectors:
 
 ```yaml
 receivers:
-  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/receiver/nginxreceiver v0.127.0
+  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/receiver/nginxreceiver v0.166.0
 ```
 
 Then regenerate:
@@ -231,18 +226,7 @@ go get -u ./...
 go mod tidy
 ```
 
-Update specific dependency:
-```bash
-go get go.opentelemetry.io/collector/otelcol@latest
-go mod tidy
-```
-
-Update OpenTelemetry Collector version:
-```bash
-# Update to specific version
-go get go.opentelemetry.io/collector/otelcol@v0.145.0
-go mod tidy
-```
+To update the OpenTelemetry Collector, change the component and provider versions in [builder-config.yaml](builder-config.yaml) and set `BUILDER_VERSION` in the [Makefile](Makefile) to the matching Collector release. Run `make build` to regenerate and build the distribution.
 
 ### 4. Running Tests
 
@@ -286,8 +270,8 @@ go build -ldflags="-v" .
 
 The [go.mod](go.mod) file specifies:
 - **Module path**: `github.com/battalion/otelcol`
-- **Go version**: `1.25.0`
-- **Toolchain**: `go1.25.7`
+- **Go version**: `1.26.9`
+- **Toolchain**: `go1.26.11`
 - **Dependencies**: Direct and indirect dependencies
 
 ### Key Dependencies
@@ -331,8 +315,8 @@ go version
 
 # Update Go installation (Linux)
 sudo rm -rf /usr/local/go
-wget https://go.dev/dl/go1.25.7.linux-amd64.tar.gz
-sudo tar -C /usr/local -xzf go1.25.7.linux-amd64.tar.gz
+wget https://go.dev/dl/go1.26.11.linux-amd64.tar.gz
+sudo tar -C /usr/local -xzf go1.26.11.linux-amd64.tar.gz
 ```
 
 ### 2. Use Make Targets
@@ -359,7 +343,7 @@ These are already in [.gitignore](.gitignore).
 Always specify exact versions in [builder-config.yaml](builder-config.yaml):
 ```yaml
 # Good
-- gomod: github.com/open-telemetry/opentelemetry-collector-contrib/receiver/hostmetricsreceiver v0.127.0
+- gomod: github.com/open-telemetry/opentelemetry-collector-contrib/receiver/hostmetricsreceiver v0.166.0
 
 # Avoid
 - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/receiver/hostmetricsreceiver
@@ -391,7 +375,7 @@ make build
 
 ## Project-Specific Notes
 
-- This project uses Go 1.25.0+ for latest OpenTelemetry Collector support
+- This project uses Go 1.26.9+ for latest OpenTelemetry Collector support
 - The `dist/` directory is auto-generated and should not be manually edited
 - All custom logic should be in configuration files, not in generated code
 - See [README.md](README.md) for high-level project documentation

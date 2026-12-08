@@ -31,7 +31,7 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v6
         with:
-          go-version: '1.26'
+          go-version-file: go.mod
 
       - name: Install Debian packaging tools
         run: |
@@ -39,8 +39,7 @@ jobs:
           sudo apt-get install -y dpkg-dev
 
       - name: Generate collector code
-        run: |
-          go run go.opentelemetry.io/collector/cmd/builder@latest --config builder-config.yaml
+        run: make generate GENERATE_FLAGS=--skip-compilation
 
       - name: Build binary
         env:

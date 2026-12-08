@@ -40,10 +40,10 @@ Service configuration options are available in `/etc/otelcol-custom/otelcol-cust
 
 ### Building Locally
 
-1. Ensure you have Go 1.25+ installed
+1. Install Go 1.26.9 or newer. CI uses Go 1.26.11.
 2. Generate the collector code:
    ```bash
-   make generate
+   make generate GENERATE_FLAGS=--skip-compilation
    ```
 3. Build the binary:
    ```bash
@@ -53,7 +53,7 @@ Service configuration options are available in `/etc/otelcol-custom/otelcol-cust
 ### Dependency updates
 OpenTelemetry Collector tends to be on a fast release cycle, so here's the process.
 1) Update `builder-config.yaml` to the latest component versions.
-   Keep component versions aligned with the collector version series used in `go.mod`.
+   Update `BUILDER_VERSION` in the Makefile to match the Collector component release and use the corresponding confmap provider release.
    Small example:
    ```yaml
    receivers:
